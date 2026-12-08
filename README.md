@@ -71,7 +71,7 @@ sequenceDiagram
 | `draft.amount_mismatch` → `mismatch_accepted` / `rejected` / `unresolved` | ⚠️ review → 👍 / ↩️ / ⚠️ | only after a matching `draft.confirmed` |
 | `payment_request.expired`, `draft.expired` | ⌛ expired (a late confirmed payment still counts) | no |
 
-Payments up to `COFFEE_SHORTFALL_PERCENT` (default 2%) short are accepted through send21's `shortfallPolicy`; other different amounts wait for you to accept or decline them on send21. Hide a note with `npm run wall:hide -- <order id>` (it still counts); hide all amounts or messages with `WALL_SHOW_AMOUNTS` / `WALL_SHOW_MESSAGES`. Amounts are hidden by default. Transaction ids, explorer links and your receiving addresses are shown by default; turn them off with `WALL_SHOW_TX=false`.
+Payments up to `COFFEE_SHORTFALL_PERCENT` (default 2%) short are accepted through send21's `shortfallPolicy`, but only when the transfer carries the payment reference (so never on Bitcoin or native ETH, which have none); other different amounts wait for you to accept or decline them on send21. Hide a note with `npm run wall:hide -- <order id>` (it still counts); hide all amounts or messages with `WALL_SHOW_AMOUNTS` / `WALL_SHOW_MESSAGES`. Amounts are hidden by default. Transaction ids, explorer links and your receiving addresses are shown by default; turn them off with `WALL_SHOW_TX=false`.
 
 **⚡ Lightning.** send21 fetches a fresh invoice from your Lightning address for the exact amount and confirms the payment when your wallet provider supports **LUD-21**. Use a provider with LUD-21: without it, the fan's payment still reaches you, but send21 cannot confirm it on its own, so it won't reach the wall. See [Lightning](https://send21.io/docs/lightning).
 
